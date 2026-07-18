@@ -40,6 +40,7 @@ export default function SandabadoReviewPage() {
             width={2000}
             height={1333}
             sizes="(max-width: 767px) 100vw, 92vw"
+            unoptimized
           />
           <figcaption>Yucca Valley, California. Photograph supplied by the artist.</figcaption>
         </figure>

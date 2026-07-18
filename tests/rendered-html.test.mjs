@@ -73,3 +73,16 @@ test("serves the publication feed", async () => {
   assert.match(response.headers.get("content-type") ?? "", /application\/rss\+xml/i);
   assert.match(await response.text(), /Who Is Ragnar\?/);
 });
+
+test("falls back to the source image when local optimization bindings are unavailable", async () => {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-image-fallback`);
+  const { default: worker } = await import(workerUrl.href);
+  const response = await worker.fetch(
+    new Request("http://localhost/_vinext/image?url=%2Fsandabado-sessions.jpg&w=1200&q=75"),
+    {},
+    { waitUntil() {}, passThroughOnException() {} },
+  );
+  assert.equal(response.status, 307);
+  assert.equal(response.headers.get("location"), "http://localhost/sandabado-sessions.jpg");
+});
