@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { CrossPromo, StoryCard } from "./components";
+import { ActionLink, CrossPromo, RagnarMark, SacredDivider, SectionHeading, StoryCard } from "./components";
 import { articles, columns, dispatches } from "./data";
 
 export const metadata: Metadata = {
@@ -28,13 +27,7 @@ export default function Home() {
             <p className="poster-tagline">Whatever the Greater Good Demands</p>
           </div>
           <div className="hero-mark" aria-hidden="true">
-            <div className="signal-disc">
-              <div className="signal-ring signal-ring-one" />
-              <div className="signal-ring signal-ring-two" />
-              <div className="signal-axis signal-axis-x" />
-              <div className="signal-axis signal-axis-y" />
-              <span>R</span>
-            </div>
+            <RagnarMark size="hero" />
           </div>
         </div>
         <div className="hero-question">
@@ -47,12 +40,8 @@ export default function Home() {
               noise, the market, and the moment have passed.
           </p>
           <div className="button-row">
-            <Link className="button button-solid" href="#lead-review">
-              Read the lead review <span aria-hidden="true">↘</span>
-            </Link>
-            <Link className="button button-ghost" href="/about">
-              Read the manifesto
-            </Link>
+            <ActionLink href="#lead-review" variant="solid" arrow="down">Read the lead review</ActionLink>
+            <ActionLink href="/about">Read the manifesto</ActionLink>
           </div>
         </div>
         <div className="hero-ruling">
@@ -63,6 +52,8 @@ export default function Home() {
           <span>Culture</span>
         </div>
       </section>
+
+      <SacredDivider contained />
 
       <section className="lead shell" id="lead-review" aria-labelledby="lead-title">
         <div className="section-label">
@@ -82,7 +73,7 @@ export default function Home() {
             <h2 id="lead-title">Does It Sustain?<span>Inside the Sandabado Sessions</span></h2>
             <p className="standfirst">Sandabado is not background music. It is an attempt to alter the room. The question is whether the signal reaches beyond its own intention.</p>
             <div className="featured-actions">
-              <Link className="button button-solid" href="/reviews/sandabado-sessions">Read the review <span aria-hidden="true">→</span></Link>
+              <ActionLink href="/reviews/sandabado-sessions" variant="solid" arrow="right">Read the review</ActionLink>
               <span><small>Editorial status</small>Verdict under review</span>
             </div>
           </div>
@@ -90,10 +81,7 @@ export default function Home() {
       </section>
 
       <section className="latest shell" aria-labelledby="latest-title">
-        <div className="section-heading section-heading-compact">
-          <div><p className="eyebrow">The editorial desk</p><h2 id="latest-title">Next in the issue</h2></div>
-          <p>Reporting, criticism, technical inquiry, and field writing currently moving through the publication.</p>
-        </div>
+        <SectionHeading id="latest-title" eyebrow="The editorial desk" title="Next in the issue" description="Reporting, criticism, technical inquiry, and field writing currently moving through the publication." compact />
         <div className="story-grid">
           {articles.slice(1, 3).map((article) => <StoryCard article={article} size="secondary" key={article.slug} />)}
           {articles.slice(3, 7).map((article) => <StoryCard article={article} key={article.slug} />)}
@@ -137,19 +125,10 @@ export default function Home() {
       </section>
 
       <section className="columns shell" aria-labelledby="columns-title">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Five fields of inquiry</p>
-            <h2 id="columns-title">The columns</h2>
-          </div>
-          <p>
-            One publication. Five distinct lenses. Each voice is named; every
-            judgment remains accountable.
-          </p>
-        </div>
+        <SectionHeading id="columns-title" eyebrow="Five fields of inquiry" title="The columns" description="One publication. Five distinct lenses. Each voice is named; every judgment remains accountable." />
         <div className="column-grid">
           {columns.map((column, index) => (
-            <article className="column-card" key={column.title} style={{ "--accent": column.accent } as CSSProperties}>
+            <article className="column-card" data-tone={column.slug} key={column.title}>
               <div className="column-index">0{index + 1}</div>
               <p className="column-byline">{column.byline}</p>
               <h3>{column.title}</h3>
@@ -164,15 +143,7 @@ export default function Home() {
       </section>
 
       <section className="dispatch shell" aria-labelledby="dispatch-title">
-        <div className="section-heading section-heading-compact">
-          <div>
-            <p className="eyebrow">Latest dispatches</p>
-            <h2 id="dispatch-title">From the desk</h2>
-          </div>
-          <Link className="text-link" href="/reviews">
-            View all writing <span aria-hidden="true">→</span>
-          </Link>
-        </div>
+        <SectionHeading id="dispatch-title" eyebrow="Latest dispatches" title="From the desk" compact action={<Link className="text-link" href="/reviews">View all writing <span aria-hidden="true">→</span></Link>} />
         <div className="dispatch-list">
           {dispatches.slice(0, 4).map((dispatch, index) => (
             <Link className="dispatch-row" href={dispatch.href} key={dispatch.title}>
@@ -190,6 +161,8 @@ export default function Home() {
 
       <CrossPromo />
 
+      <SacredDivider contained />
+
       <section className="subscribe-band">
         <div className="shell subscribe-grid">
           <div>
@@ -201,9 +174,7 @@ export default function Home() {
               Ragnar’s sharpest reviews, exclusive transmissions, and the week’s
               signal—delivered every Friday without an algorithm between us.
             </p>
-            <Link className="button button-light" href="/subscribe">
-              Join the dispatch <span aria-hidden="true">→</span>
-            </Link>
+            <ActionLink href="/subscribe" variant="light" arrow="right">Join the dispatch</ActionLink>
           </div>
         </div>
       </section>

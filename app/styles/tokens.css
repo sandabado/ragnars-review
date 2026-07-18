@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+
+  /* Material palette */
+  --void: #0d0a08;
+  --surface: #1a1612;
+  --surface-hover: #241f18;
+  --parchment: #f5f0e1;
+  --parchment-soft: #d8cfbb;
+  --ink-muted: #8a8170;
+  --ink-faint: #5a5347;
+
+  /* Gilded signal */
+  --gold-antique: #c9a227;
+  --gold-bright: #e8c547;
+  --gold-deep: #8b6914;
+  --gold-faded: #6b5b1e;
+
+  /* Editorial desks */
+  --desk-review: #9b2226;
+  --desk-wave: #778da9;
+  --desk-transmission: #bc6c25;
+  --desk-blueprint: #a47148;
+  --desk-node: #588157;
+
+  /* Verdicts */
+  --verdict-transforms: #e8c547;
+  --verdict-sustains: #588157;
+  --verdict-resonates: #778da9;
+  --verdict-fades: #bc6c25;
+  --verdict-dissolves: #4a4a4a;
+
+  /* Semantic surfaces */
+  --ink: var(--void);
+  --ink-raised: var(--surface);
+  --bone: var(--parchment);
+  --paper: var(--parchment-soft);
+  --ash: var(--ink-muted);
+  --line: rgba(201, 162, 39, 0.24);
+  --line-strong: rgba(201, 162, 39, 0.46);
+  --glow-soft: 0 0 32px rgba(201, 162, 39, 0.1);
+
+  /* Type roles */
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "Cardo", "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-meta: "Cinzel", "Trajan Pro", Georgia, serif;
+
+  /* Layout and rhythm */
+  --shell-max: 1480px;
+  --reading-max: 850px;
+  --radius-subtle: 3px;
+  --motion-fast: 180ms;
+  --motion-medium: 360ms;
+}
+
+[data-tone="ragnars-review"] { --accent: var(--desk-review); }
+[data-tone="standing-wave"] { --accent: var(--desk-wave); }
+[data-tone="transmission"] { --accent: var(--desk-transmission); }
+[data-tone="blueprint"] { --accent: var(--desk-blueprint); }
+[data-tone="from-the-node"] { --accent: var(--desk-node); }
+
+[data-verdict-tone="transforms"] { --verdict-accent: var(--verdict-transforms); }
+[data-verdict-tone="sustains"] { --verdict-accent: var(--verdict-sustains); }
+[data-verdict-tone="resonates"] { --verdict-accent: var(--verdict-resonates); }
+[data-verdict-tone="fades"] { --verdict-accent: var(--verdict-fades); }
+[data-verdict-tone="dissolves"] { --verdict-accent: var(--verdict-dissolves); }

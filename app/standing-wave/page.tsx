@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageIntro } from "../components";
+import { PageIntro, SectionHeading } from "../components";
 
 export const metadata: Metadata = { title: "The Standing Wave", description: "Technical and frequency analysis from The Engineers." };
 
@@ -24,10 +24,7 @@ export default function StandingWavePage() {
         </div>
       </section>
       <section className="readings shell">
-        <div className="section-heading">
-          <div><p className="eyebrow">Current inquiries</p><h2>Claims under pressure</h2></div>
-          <p>No debunking theater. No credulous fog. The work is to discover what can actually be said.</p>
-        </div>
+        <SectionHeading eyebrow="Current inquiries" title="Claims under pressure" description="No debunking theater. No credulous fog. The work is to discover what can actually be said." />
         <div className="reading-grid">
           {readings.map(([value, title, description]) => (
             <article key={value}>

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ColumnBadge, CrossPromo } from "../../components";
+import { ActionLink, ColumnBadge, CrossPromo } from "../../components";
 
 export const metadata: Metadata = {
   title: "Does It Sustain? — Inside the Sandabado Sessions",
   description: "A Ragnar’s Review launch dossier examining the Sandabado sessions, their 528Hz claim, their craft, and whether the work sustains.",
   alternates: { canonical: "/reviews/sandabado-sessions" },
-  openGraph: { type: "article", title: "Does It Sustain? — Inside the Sandabado Sessions", description: "The launch review dossier from Ragnar’s Review.", images: ["/og.png"] },
+  openGraph: { type: "article", title: "Does It Sustain? — Inside the Sandabado Sessions", description: "The launch review dossier from Ragnar’s Review.", images: ["/og-gilded.png"] },
 };
 
 const schema = {
@@ -66,7 +65,7 @@ export default function SandabadoReviewPage() {
             <h2>The greater good</h2>
             <p>A work does not serve the greater good because it says that it does. It serves through what it enables: attention, memory, repair, courage, relation, or a more honest encounter with the self. The finished review will ask who this record is for, what it requires of them, and whether its signal survives beyond the community that already shares its language.</p>
             <p className="article-closing">The intention is clear. The judgment remains open. That is where criticism begins.</p>
-            <Link className="button button-ghost" href="/about">Read the Greater Good standard <span aria-hidden="true">→</span></Link>
+            <ActionLink href="/about" arrow="right">Read the Greater Good standard</ActionLink>
           </div>
         </div>
       </article>

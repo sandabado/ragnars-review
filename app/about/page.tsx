@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import type { CSSProperties } from "react";
-import { PageIntro } from "../components";
+import { ActionLink, PageIntro, SacredDivider } from "../components";
 import { verdicts } from "../data";
 
 export const metadata: Metadata = { title: "Who Is Ragnar?", description: "The editorial manifesto and Greater Good standard of Ragnar’s Review." };
@@ -26,10 +24,11 @@ export default function AboutPage() {
           <h2>The mask creates honesty</h2>
           <p>Jesse Gawlik is the hand. Ragnar is the editorial voice used for critical assessment. The distinction is public, deliberate, and structural. It protects relationship from judgment and judgment from relationship.</p>
           <p>If an artist is a friend, collaborator, or Framer, proximity does not purchase praise. Affiliations are disclosed. The review must remain useful to the reader, to the culture, and ultimately to the artist.</p>
+          <SacredDivider />
           <h2>The Greater Good test</h2>
           <p>Every work changes the conditions around it, however slightly. The question is not whether it is popular, expensive, technically immaculate, or aligned with the critic’s taste. The question is what it asks of the listener—and what it makes possible afterward.</p>
           <div className="verdict-system" aria-label="Ragnar’s Review verdict system">
-            {verdicts.map((item, index) => <div key={item.verdict} style={{ "--verdict-color": item.color } as CSSProperties}><span>0{index + 1}</span><strong>{item.verdict}</strong><p>{item.meaning}</p></div>)}
+            {verdicts.map((item, index) => <div key={item.verdict} data-verdict-tone={item.tone}><span>0{index + 1}</span><strong>{item.verdict}</strong><p>{item.meaning}</p></div>)}
           </div>
           <h2>Criticism is stewardship</h2>
           <p>We do not publish cruelty disguised as intelligence. We do not trade access for enthusiasm. We separate measurable claims from symbolism without treating either as disposable. Material errors are corrected. A named human editor remains accountable for every published judgment.</p>
@@ -42,7 +41,7 @@ export default function AboutPage() {
           <h2>The dispatch</h2>
           <p>The Standing Wave Dispatch gathers the week’s reviews, transmissions, blueprints, and reports from the Node. Subscribe. Read. Decide for yourself—but decide with intention.</p>
           <p className="manifesto-closing">The music is the message. The review is the reflection. The greater good is the standard.</p>
-          <Link className="button button-solid" href="/subscribe">Join the dispatch <span aria-hidden="true">→</span></Link>
+          <ActionLink href="/subscribe" variant="solid" arrow="right">Join the dispatch</ActionLink>
           <p className="legal-disclaimer">Ragnar’s Review is an editorial publication of Whole Body Press. Reviews reflect the editorial judgment of the author and do not constitute investment, legal, or financial advice. The verdict system—Transforms, Sustains, Resonates, Fades, and Dissolves—is an editorial opinion, not an objective measurement. Artists reviewed may or may not be affiliated with the Living Earth Constellation.</p>
         </div>
       </article>

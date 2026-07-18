@@ -1,5 +1,6 @@
 export type ColumnSlug = "ragnars-review" | "standing-wave" | "transmission" | "blueprint" | "from-the-node";
 export type Verdict = "It Transforms" | "It Sustains" | "It Resonates" | "It Fades" | "It Dissolves";
+export type VerdictTone = "transforms" | "sustains" | "resonates" | "fades" | "dissolves";
 
 export type Article = {
   slug: string;
@@ -12,7 +13,6 @@ export type Article = {
   date: string;
   dateISO: string;
   read: string;
-  accent: string;
   visual: string;
   status: "published" | "launch-dossier" | "in-development";
   statusLabel: string;
@@ -28,7 +28,6 @@ export const columns = [
     description: "Signature assessments of music, film, books, and culture. The question is always the same: does it sustain?",
     frequency: "Biweekly",
     href: "/reviews",
-    accent: "#6d4aff",
   },
   {
     slug: "standing-wave",
@@ -37,7 +36,6 @@ export const columns = [
     description: "Acoustics, psychoacoustics, tuning systems, and the technical claims hidden inside cultural language.",
     frequency: "Monthly",
     href: "/standing-wave",
-    accent: "#00b4d8",
   },
   {
     slug: "transmission",
@@ -46,7 +44,6 @@ export const columns = [
     description: "Story, memory, and archetypal cultural analysis from the long trail between signal and meaning.",
     frequency: "Monthly",
     href: "/transmission",
-    accent: "#ff8c42",
   },
   {
     slug: "blueprint",
@@ -55,7 +52,6 @@ export const columns = [
     description: "Future vision: what is emerging, who is building it, and what the next form asks of us.",
     frequency: "Monthly",
     href: "/blueprint",
-    accent: "#ffd60a",
   },
   {
     slug: "from-the-node",
@@ -64,7 +60,6 @@ export const columns = [
     description: "Ground reports from construction, rehearsal, gathering, and the actual work of making culture physical.",
     frequency: "Biweekly",
     href: "/from-the-node",
-    accent: "#52b788",
   },
 ] as const;
 
@@ -80,7 +75,6 @@ export const articles: Article[] = [
     date: "Launch issue",
     dateISO: "2026-07-18",
     read: "Long-form review",
-    accent: "#6d4aff",
     visual: "sandabado",
     status: "launch-dossier",
     statusLabel: "Launch dossier",
@@ -97,7 +91,6 @@ export const articles: Article[] = [
     date: "In development",
     dateISO: "2026-07-25",
     read: "Technical dossier",
-    accent: "#00b4d8",
     visual: "wave",
     status: "in-development",
     statusLabel: "In development",
@@ -114,7 +107,6 @@ export const articles: Article[] = [
     date: "Launch dossier",
     dateISO: "2026-08-01",
     read: "Long-form interview",
-    accent: "#ff8c42",
     visual: "transmission",
     status: "launch-dossier",
     statusLabel: "Launch dossier",
@@ -131,7 +123,6 @@ export const articles: Article[] = [
     date: "In development",
     dateISO: "2026-08-08",
     read: "Future essay",
-    accent: "#ffd60a",
     visual: "blueprint",
     status: "in-development",
     statusLabel: "In development",
@@ -148,7 +139,6 @@ export const articles: Article[] = [
     date: "In development",
     dateISO: "2026-08-15",
     read: "Field report",
-    accent: "#52b788",
     visual: "node",
     status: "in-development",
     statusLabel: "In development",
@@ -165,7 +155,6 @@ export const articles: Article[] = [
     date: "In development",
     dateISO: "2026-08-22",
     read: "Critical essay",
-    accent: "#6d4aff",
     visual: "signal",
     status: "in-development",
     statusLabel: "In development",
@@ -182,7 +171,6 @@ export const articles: Article[] = [
     date: "In development",
     dateISO: "2026-08-29",
     read: "Transmission essay",
-    accent: "#ff8c42",
     visual: "memory",
     status: "in-development",
     statusLabel: "In development",
@@ -192,12 +180,12 @@ export const articles: Article[] = [
 
 export const dispatches = articles.map(({ column, title, date, read, href, status, statusLabel }) => ({ column, title, date, read, href, status, statusLabel }));
 
-export const verdicts: { verdict: Verdict; meaning: string; color: string }[] = [
-  { verdict: "It Transforms", meaning: "Rare. Paradigm-shifting. The work changes the field around it.", color: "#6d4aff" },
-  { verdict: "It Sustains", meaning: "Enduring, aligned, and built to remain useful after novelty passes.", color: "#52b788" },
-  { verdict: "It Resonates", meaning: "A strong signal with partial alignment. Worth hearing closely.", color: "#ffd60a" },
-  { verdict: "It Fades", meaning: "Well-crafted but hollow. The surface lasts longer than the meaning.", color: "#ff8c42" },
-  { verdict: "It Dissolves", meaning: "Extractive, derivative, or unable to survive honest attention.", color: "#ef476f" },
+export const verdicts: { verdict: Verdict; meaning: string; tone: VerdictTone }[] = [
+  { verdict: "It Transforms", meaning: "Rare. Paradigm-shifting. The work changes the field around it.", tone: "transforms" },
+  { verdict: "It Sustains", meaning: "Enduring, aligned, and built to remain useful after novelty passes.", tone: "sustains" },
+  { verdict: "It Resonates", meaning: "A strong signal with partial alignment. Worth hearing closely.", tone: "resonates" },
+  { verdict: "It Fades", meaning: "Well-crafted but hollow. The surface lasts longer than the meaning.", tone: "fades" },
+  { verdict: "It Dissolves", meaning: "Extractive, derivative, or unable to survive honest attention.", tone: "dissolves" },
 ];
 
 export const memberships = [

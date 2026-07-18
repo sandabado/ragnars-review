@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import { SiteFooter, SiteHeader } from "./components";
+import "@fontsource/cinzel/latin-400.css";
+import "@fontsource/cinzel/latin-600.css";
+import "@fontsource/cinzel/latin-700.css";
+import "@fontsource/cardo/latin-400.css";
+import "@fontsource/cardo/latin-400-italic.css";
+import "@fontsource/cardo/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,13 +22,13 @@ export const metadata: Metadata = {
     siteName: "Ragnar’s Review",
     title: "Ragnar’s Review",
     description: "Whatever the Greater Good Demands.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ragnar’s Review — Whatever the Greater Good Demands" }],
+    images: [{ url: "/og-gilded.png", width: 1200, height: 630, alt: "Ragnar’s Review — Whatever the Greater Good Demands" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ragnar’s Review",
     description: "Whatever the Greater Good Demands.",
-    images: ["/og.png"],
+    images: ["/og-gilded.png"],
   },
 };
 

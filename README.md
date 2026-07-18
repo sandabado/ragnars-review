@@ -27,6 +27,8 @@ Validate the full publication with:
 npm test
 ```
 
+The publication’s semantic tokens, component layers, editorial contracts, and extension rules are documented in [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+
 The current subscription interaction is a launch-preview experience. Ghost
 membership and Stripe become the authoritative subscriber system when the
 publication’s Ghost instance is provisioned.
