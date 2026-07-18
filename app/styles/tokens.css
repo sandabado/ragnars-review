@@ -42,8 +42,9 @@
 
   /* Type roles */
   --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
-  --font-body: "Cardo", "Iowan Old Style", Baskerville, Georgia, serif;
-  --font-meta: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-editorial: "Spectral", "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-body: "Spectral", "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-meta: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
 
   /* Layout and rhythm */
   --shell-max: 1480px;

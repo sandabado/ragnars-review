@@ -1,40 +1,5 @@
 import Link from "next/link";
-import { BrandLockup, RagnarMark } from "./brand";
-
-const primaryNavigation = [
-  ["Reviews", "/reviews"],
-  ["Standing Wave", "/standing-wave"],
-  ["Transmission", "/transmission"],
-  ["Blueprint", "/blueprint"],
-  ["Node", "/from-the-node"],
-  ["Manifesto", "/about"],
-] as const;
-
-export function SiteHeader() {
-  return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <Link className="brand" href="/" aria-label="Ragnar’s Review home">
-            <BrandLockup compact />
-          </Link>
-          <nav aria-label="Primary navigation">
-            {primaryNavigation.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
-          </nav>
-          <div className="header-actions">
-            <Link className="header-search" href="/search">Search</Link>
-            <Link className="header-subscribe" href="/subscribe">Subscribe <span aria-hidden="true">✦</span></Link>
-          </div>
-          <details className="mobile-nav">
-            <summary aria-label="Open navigation">Menu</summary>
-            <div>{primaryNavigation.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}</div>
-          </details>
-        </div>
-      </header>
-    </>
-  );
-}
+import { RagnarMark } from "./brand";
 
 export function SiteFooter() {
   return (

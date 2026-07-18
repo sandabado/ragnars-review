@@ -5,7 +5,7 @@ This system supports a living editorial publication, not a generic product UI. I
 ## System principles
 
 1. **The page is a material.** Warm void, visibly burnished leather grain, parchment, bronze, and restrained gold create atmosphere without competing with the writing. The texture is built from fixed CSS layers so it stays sharp, lightweight, and free of repeated bitmap seams.
-2. **Type establishes authority.** Cinzel is reserved for mastheads, headlines, navigation, and metadata. Cardo carries decks, essays, captions, quotations, and long-form reading.
+2. **Type establishes authority without taxing the reader.** Cinzel is reserved for the masthead, wordmark, and signal mark. Spectral carries editorial headlines and long-form reading. A clean humanist sans handles navigation and metadata at small sizes.
 3. **Color carries meaning.** Gold belongs to the publication itself. Desk and verdict colors are semantic signals, never arbitrary decoration.
 4. **Ritual is rhythm.** Rules, breathing room, and the sacred divider mark editorial transitions. Symbols stay sparse enough to retain meaning.
 5. **Motion should feel respiratory.** The signal mark may breathe slowly. Nothing flashes, spins, or competes with reading. Reduced-motion preferences stop the effect.
@@ -21,7 +21,7 @@ This system supports a living editorial publication, not a generic product UI. I
 - Brand tokens: antique gold, bright gold, deep bronze.
 - Desk tokens: Review, Standing Wave, Transmission, Blueprint, Node.
 - Verdict tokens: Transforms, Sustains, Resonates, Fades, Dissolves.
-- Type roles: display, body, metadata.
+- Type roles: identity display, editorial display, body, metadata.
 
 Content data never contains hex values. Components declare meaning through `data-tone` and `data-verdict-tone`; the token layer resolves those meanings to presentation.
 
@@ -38,10 +38,19 @@ The mark is constructed in CSS so it remains sharp and responsive. It is not dup
 
 `app/components/chrome.tsx`
 
-- `SiteHeader`: primary navigation, search, subscription action, and accessible mobile navigation.
 - `SiteFooter`: publication links, Constellation links, publishing information, and privacy promise.
 
-Navigation data lives beside the chrome that owns it. Page content does not reproduce header or footer structures.
+`app/components/navigation.tsx`
+
+- `SiteHeader`: three connected navigation layers—an institutional masthead, editorial desks, and the current-issue pulse.
+- On wide screens the identity owns the center, while edition context and subscriber actions balance either side. The masthead contracts after the opening scroll so long-form reading regains vertical space without losing orientation.
+- Desktop desk links expose their field and semantic desk color, and retain an active-route state across nested routes.
+- Mobile keeps the publication name visible and uses an accessible drawer with a real button, focus entry, Escape handling, scroll containment, and link-activation closure.
+- The current-issue pulse is derived from the typed article index. It never invents “live,” “published,” or trending states.
+
+Navigation data lives beside the navigation component that owns it. Page content does not reproduce header or footer structures.
+
+The v3 live-media header remains video-ready, but video controls and live labels must not render until actual optimized loops and truthful publication states are available. This prevents broken media, false urgency, and avoidable page weight.
 
 ### 4. Editorial primitives
 

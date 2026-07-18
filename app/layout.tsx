@@ -3,9 +3,10 @@ import { SiteFooter, SiteHeader } from "./components";
 import "@fontsource/cinzel/latin-400.css";
 import "@fontsource/cinzel/latin-600.css";
 import "@fontsource/cinzel/latin-700.css";
-import "@fontsource/cardo/latin-400.css";
-import "@fontsource/cardo/latin-400-italic.css";
-import "@fontsource/cardo/latin-700.css";
+import "@fontsource/spectral/latin-400.css";
+import "@fontsource/spectral/latin-400-italic.css";
+import "@fontsource/spectral/latin-600.css";
+import "@fontsource/spectral/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

@@ -13,8 +13,8 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {
-    "@fontsource/cardo": "^5.2.8",
     "@fontsource/cinzel": "^5.2.8",
+    "@fontsource/spectral": "^5.2.8",
     "next": "16.2.6",
     "react": "19.2.6",
     "react-dom": "19.2.6"

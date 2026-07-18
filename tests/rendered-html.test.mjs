@@ -19,6 +19,20 @@ test("renders the publication homepage", async () => {
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
 
+test("renders the editorial navigation and truthful issue pulse", async () => {
+  const response = await render();
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  for (const href of ["/reviews", "/standing-wave", "/transmission", "/blueprint", "/from-the-node", "/about"]) {
+    assert.match(html, new RegExp(`href=["']${href.replaceAll("/", "\\/")}["']`));
+  }
+  assert.match(html, /aria-label="Editorial desks"/);
+  assert.match(html, /aria-controls="mobile-navigation"/);
+  assert.match(html, /Current issue/);
+  assert.match(html, /Launch dossier/);
+  assert.doesNotMatch(html, /live now|review published|trending tracks/i);
+});
+
 test("renders all core publication routes", async () => {
   for (const [path, text] of [
     ["/reviews", "The complete record"],
