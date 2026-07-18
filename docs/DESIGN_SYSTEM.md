@@ -4,7 +4,7 @@ This system supports a living editorial publication, not a generic product UI. I
 
 ## System principles
 
-1. **The page is a material.** Warm void, visibly burnished leather grain, parchment, bronze, and restrained gold create atmosphere without competing with the writing. The texture is built from fixed CSS layers so it stays sharp, lightweight, and free of repeated bitmap seams.
+1. **The page is a material.** A single project-owned photographic black-leather surface sits fixed beneath the publication, while translucent editorial surfaces allow its subtle grain to remain present. CSS adds only tonal shading and a soft vignette—never simulated dots, stripes, grids, or procedural “leather” patterns.
 2. **Type establishes authority without taxing the reader.** Cinzel is reserved for the masthead, wordmark, and signal mark. Spectral carries editorial headlines and long-form reading. A clean humanist sans handles navigation and metadata at small sizes.
 3. **Color carries meaning.** Gold belongs to the publication itself. Desk and verdict colors are semantic signals, never arbitrary decoration.
 4. **Ritual is rhythm.** Rules, breathing room, and the sacred divider mark editorial transitions. Symbols stay sparse enough to retain meaning.
