@@ -1,0 +1,26 @@
+routes:
+  /reviews/: tag/ragnars-review
+  /standing-wave/: tag/standing-wave
+  /transmission/: tag/transmission
+  /blueprint/: tag/blueprint
+  /from-the-node/: tag/from-the-node
+  /about/: about
+  /subscribe/: subscribe
+
+collections:
+  /:
+    permalink: /{slug}/
+    template: index
+    filter: primary_tag:-[standing-wave,transmission,blueprint,from-the-node]
+  /standing-wave/posts/:
+    permalink: /standing-wave/{slug}/
+    template: column-standing-wave
+    filter: primary_tag:standing-wave
+  /transmission/posts/:
+    permalink: /transmission/{slug}/
+    template: column-transmission
+    filter: primary_tag:transmission
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

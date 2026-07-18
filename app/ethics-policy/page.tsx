@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { PageIntro } from "../components";
+
+export const metadata: Metadata = { title: "Editorial Ethics", description: "Editorial standards and relationship-disclosure policy." };
+
+export default function EthicsPage() {
+  return <main id="main"><PageIntro eyebrow="How judgment is held" title="Editorial ethics" description="Criticism should be exacting without becoming cruel, independent without pretending to have no relationships, and accountable without theater." /><article className="policy shell"><p className="policy-lead">Ragnar’s Review exists to make criticism useful—to the reader, the culture, and the work itself.</p><h2>Relationships are disclosed</h2><p>Friendship, affiliation, access, advertising, or participation in the Living Earth Constellation never purchases a favorable verdict. Relevant relationships appear alongside the work.</p><h2>Claims meet evidence</h2><p>Technical language is not treated as proof because it sounds authoritative. Measurable acoustic claims, symbolic interpretations, and personal testimony are identified as different kinds of knowledge.</p><h2>Corrections remain visible</h2><p>Material errors are corrected transparently. Substantive changes to a published verdict require an editorial note.</p><h2>Human accountability</h2><p>AI tools may assist research, transcription, formatting, and operations. A named human editor remains accountable for every published claim and verdict.</p><h2>The verdict is an opinion</h2><p>Transforms, Sustains, Resonates, Fades, and Dissolves are editorial judgments—not objective measurements and not investment, legal, medical, or financial advice.</p></article></main>;
+}

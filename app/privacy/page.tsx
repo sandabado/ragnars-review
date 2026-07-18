@@ -1,0 +1,8 @@
+import type { Metadata } from "next";
+import { PageIntro } from "../components";
+
+export const metadata: Metadata = { title: "Privacy", description: "The privacy commitments of Ragnar’s Review." };
+
+export default function PrivacyPage() {
+  return <main id="main"><PageIntro eyebrow="Reader protection" title="Privacy" description="Collect less. Explain clearly. Never turn a reader into inventory." /><article className="policy shell"><p className="policy-lead">Ragnar’s Review is designed to collect as little information as possible. We do not sell personal data or use advertising trackers.</p><h2>This local preview</h2><p>The subscription interaction confirms only on this device. It does not create a newsletter account, store the submitted email, or transmit it to Ghost or Stripe.</p><h2>When membership launches</h2><p>An email address will be used only to deliver publications requested by the reader and to manage the reader’s account. Ghost will host membership records. Stripe will process payment information for paid membership after those services are connected and tested.</p><h2>Measurement</h2><p>Anonymous aggregate analytics may be enabled through Plausible. The intended configuration uses no advertising identifiers, cross-site tracking, retargeting pixels, or behavioral profiles.</p><h2>Your rights</h2><p>Readers may unsubscribe at any time and may request access to, export of, or deletion of their account information. A verified privacy contact will be published before production data collection begins.</p><blockquote>This site does not track you. We do not sell your data. We protect it.</blockquote></article></main>;
+}

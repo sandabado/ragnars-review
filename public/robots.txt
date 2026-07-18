@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /ghost/
+Disallow: /members/
+Disallow: /account/
+Disallow: /premium/
+
+Sitemap: https://ragnars.review/sitemap.xml
