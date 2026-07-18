@@ -24,3 +24,18 @@ export function BrandLockup({ compact = false }: { compact?: boolean }) {
     </span>
   );
 }
+
+export function PublisherSignature() {
+  return (
+    <div className="publisher-signature">
+      <div className="publisher-signature-mark" aria-hidden="true">
+        <RagnarMark size="hero" />
+      </div>
+      <div className="publisher-signature-copy">
+        <span>Independent cultural criticism · Est. 2026</span>
+        <strong>Ragnar’s Review</strong>
+        <em>Whatever the Greater Good Demands</em>
+      </div>
+    </div>
+  );
+}

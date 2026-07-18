@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ActionLink, CrossPromo, RagnarMark, SacredDivider, SectionHeading, StoryCard } from "./components";
+import { ActionLink, CrossPromo, PublisherSignature, SacredDivider, SectionHeading, StoryCard } from "./components";
 import { articles, columns, dispatches } from "./data";
 
 export const metadata: Metadata = {
@@ -12,73 +12,36 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main id="main">
-      <section className="hero shell" aria-labelledby="hero-title">
-        <div className="hero-kicker">
-          <span>Independent criticism</span>
-          <span>Issue 001 / July 2026</span>
-        </div>
-        <div className="poster-stage">
-          <div className="poster-copy">
-            <h1 id="hero-title">
-              <span>Ragnar’s</span>
-              <span>Review</span>
-            </h1>
-            <div className="poster-rule" aria-hidden="true"><span /></div>
-            <p className="poster-tagline">Whatever the Greater Good Demands</p>
+      <section className="launch-hero" id="lead-review" aria-labelledby="hero-title">
+        <div className="launch-hero-image" aria-hidden="true" />
+        <div className="launch-hero-shade" aria-hidden="true" />
+        <div className="shell launch-hero-inner">
+          <div className="launch-hero-index">
+            <span>01</span>
+            <strong>Ragnar’s Review</strong>
+            <em>Issue 001 · July 2026</em>
           </div>
-          <div className="hero-mark" aria-hidden="true">
-            <RagnarMark size="hero" />
-          </div>
-        </div>
-        <div className="hero-question">
-          <div>
-            <p className="eyebrow">The essential question</p>
-            <h2>Does it sustain?</h2>
-          </div>
-          <p className="hero-deck">
-              A review is not applause. It is a test of what remains after the
-              noise, the market, and the moment have passed.
-          </p>
-          <div className="button-row">
-            <ActionLink href="#lead-review" variant="solid" arrow="down">Read the lead review</ActionLink>
-            <ActionLink href="/about">Read the manifesto</ActionLink>
-          </div>
-        </div>
-        <div className="hero-ruling">
-          <span>Music</span>
-          <span>Film</span>
-          <span>Art</span>
-          <span>Frequency</span>
-          <span>Culture</span>
-        </div>
-      </section>
-
-      <SacredDivider contained />
-
-      <section className="lead shell" id="lead-review" aria-labelledby="lead-title">
-        <div className="section-label">
-          <span>01</span>
-          <p>Ragnar’s Review</p>
-        </div>
-        <article className="featured-story">
-          <div className="featured-story-image" aria-hidden="true" />
-          <div className="featured-story-shade" aria-hidden="true" />
-          <div className="featured-story-copy">
+          <article className="launch-hero-story">
             <div className="article-meta">
               <span>Ragnar’s Review / Music</span>
               <span>Launch dossier</span>
               <span>By Ragnar · Long-form review</span>
             </div>
-            <p className="featured-kicker">The launch review</p>
-            <h2 id="lead-title">Does It Sustain?<span>Inside the Sandabado Sessions</span></h2>
+            <p className="launch-hero-kicker">The launch review</p>
+            <h1 id="hero-title">Does It Sustain?<span>Inside the Sandabado Sessions</span></h1>
             <p className="standfirst">Sandabado is not background music. It is an attempt to alter the room. The question is whether the signal reaches beyond its own intention.</p>
-            <div className="featured-actions">
+            <div className="launch-hero-actions">
               <ActionLink href="/reviews/sandabado-sessions" variant="solid" arrow="right">Read the review</ActionLink>
               <span><small>Editorial status</small>Verdict under review</span>
             </div>
+          </article>
+          <div className="launch-hero-ruling" aria-label="Editorial coverage">
+            <span>Music</span><span>Film</span><span>Art</span><span>Frequency</span><span>Culture</span>
           </div>
-        </article>
+        </div>
       </section>
+
+      <SacredDivider contained />
 
       <section className="latest shell" aria-labelledby="latest-title">
         <SectionHeading id="latest-title" eyebrow="The editorial desk" title="Next in the issue" description="Reporting, criticism, technical inquiry, and field writing currently moving through the publication." compact />
@@ -157,6 +120,10 @@ export default function Home() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="publisher-seal shell" aria-label="Ragnar’s Review publisher signature">
+        <PublisherSignature />
       </section>
 
       <CrossPromo />

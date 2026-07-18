@@ -13,9 +13,12 @@ test("renders the publication homepage", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Ragnar’s Review/);
-  assert.match(html, /Does it/);
-  assert.match(html, /sustain\?/);
+  assert.match(html, /Does It Sustain\?/i);
   assert.match(html, /Sandabado/i);
+  assert.match(html, /Independent cultural criticism · Est\. 2026/i);
+  assert.match(html, /Whatever the Greater Good Demands/i);
+  assert.match(html, /class="launch-hero"/);
+  assert.ok(html.indexOf("Independent cultural criticism · Est. 2026") > html.indexOf("Next in the issue"));
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
 

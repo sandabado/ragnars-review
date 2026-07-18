@@ -1,4 +1,4 @@
-export { BrandLockup, RagnarMark } from "./brand";
+export { BrandLockup, PublisherSignature, RagnarMark } from "./brand";
 export { SiteFooter } from "./chrome";
 export { SiteHeader } from "./navigation";
 export { ActionLink, ArchiveList, ColumnBadge, PageIntro, SacredDivider, SectionHeading, StatusLabel } from "./editorial";

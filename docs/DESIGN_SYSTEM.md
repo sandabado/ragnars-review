@@ -31,6 +31,7 @@ Content data never contains hex values. Components declare meaning through `data
 
 - `RagnarMark`: one canonical signal seal with `compact`, `default`, and `hero` sizes. Its internal wireframe octahedron holds the body/signal geometry behind the editorial R.
 - `BrandLockup`: the mark, wordmark, and Greater Good line as one reusable identity unit.
+- `PublisherSignature`: the closing identity used after editorial collections. It pairs the hero-scale seal with the publication name and maxim, establishing authorship after the work rather than competing with the lead story.
 
 The mark is constructed in CSS so it remains sharp and responsive. It is not duplicated as page-specific markup.
 
