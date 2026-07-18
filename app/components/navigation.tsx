@@ -80,23 +80,23 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-
-        <div className="section-navigation" id="section-navigation" hidden={!menuOpen}>
-          <nav aria-label="Publication sections">
-            {navigation.map((item, index) => (
-              <Link ref={index === 0 ? firstMenuLink : undefined} href={item.href} data-active={isActivePath(pathname, item.href) ? "true" : "false"} data-tone={item.tone} key={item.href} onClick={() => setMenuOpen(false)}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <strong>{item.label}</strong><em>{item.field}</em>
-              </Link>
-            ))}
-          </nav>
-          <div className="mobile-issue">
-            <p>Inside issue 001</p>
-            {issueHighlights.map((article) => <Link href={article.href} key={article.slug} onClick={() => setMenuOpen(false)}><span>{article.statusLabel}</span>{article.title}</Link>)}
-          </div>
-          <Link className="button button-solid mobile-subscribe" href="/subscribe" onClick={() => setMenuOpen(false)}>Enter the dispatch <span aria-hidden="true">→</span></Link>
-        </div>
       </header>
+
+      <div className="section-navigation" id="section-navigation" hidden={!menuOpen}>
+        <nav aria-label="Publication sections">
+          {navigation.map((item, index) => (
+            <Link ref={index === 0 ? firstMenuLink : undefined} href={item.href} data-active={isActivePath(pathname, item.href) ? "true" : "false"} data-tone={item.tone} key={item.href} onClick={() => setMenuOpen(false)}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{item.label}</strong><em>{item.field}</em>
+            </Link>
+          ))}
+        </nav>
+        <div className="mobile-issue">
+          <p>Inside issue 001</p>
+          {issueHighlights.map((article) => <Link href={article.href} key={article.slug} onClick={() => setMenuOpen(false)}><span>{article.statusLabel}</span>{article.title}</Link>)}
+        </div>
+        <Link className="button button-solid mobile-subscribe" href="/subscribe" onClick={() => setMenuOpen(false)}>Enter the dispatch <span aria-hidden="true">→</span></Link>
+      </div>
     </>
   );
 }

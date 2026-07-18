@@ -34,6 +34,7 @@ test("renders the editorial navigation and truthful issue pulse", async () => {
   }
   assert.match(html, /aria-label="Publication sections"/);
   assert.match(html, /aria-controls="section-navigation"/);
+  assert.ok(html.indexOf('id="section-navigation"') > html.indexOf("</header>"));
   assert.match(html, /Current issue/);
   assert.match(html, /Launch dossier/);
   assert.doesNotMatch(html, /live now|review published|trending tracks/i);
