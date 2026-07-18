@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ActionLink, CrossPromo, PublisherSignature, SacredDivider, SectionHeading, StoryCard } from "./components";
+import { ActionLink, CrossPromo, HeroCarousel, PublisherSignature, SacredDivider, SectionHeading, StoryCard } from "./components";
 import { articles, columns, dispatches } from "./data";
 
 export const metadata: Metadata = {
@@ -12,34 +12,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main id="main">
-      <section className="launch-hero" id="lead-review" aria-labelledby="hero-title">
-        <div className="launch-hero-image" aria-hidden="true" />
-        <div className="launch-hero-shade" aria-hidden="true" />
-        <div className="shell launch-hero-inner">
-          <div className="launch-hero-index">
-            <span>01</span>
-            <strong>Ragnar’s Review</strong>
-            <em>Issue 001 · July 2026</em>
-          </div>
-          <article className="launch-hero-story">
-            <div className="article-meta">
-              <span>Ragnar’s Review / Music</span>
-              <span>Launch dossier</span>
-              <span>By Ragnar · Long-form review</span>
-            </div>
-            <p className="launch-hero-kicker">The launch review</p>
-            <h1 id="hero-title">Does It Sustain?<span>Inside the Sandabado Sessions</span></h1>
-            <p className="standfirst">Sandabado is not background music. It is an attempt to alter the room. The question is whether the signal reaches beyond its own intention.</p>
-            <div className="launch-hero-actions">
-              <ActionLink href="/reviews/sandabado-sessions" variant="solid" arrow="right">Read the review</ActionLink>
-              <span><small>Editorial status</small>Verdict under review</span>
-            </div>
-          </article>
-          <div className="launch-hero-ruling" aria-label="Editorial coverage">
-            <span>Music</span><span>Film</span><span>Art</span><span>Frequency</span><span>Culture</span>
-          </div>
-        </div>
-      </section>
+      <HeroCarousel />
 
       <SacredDivider contained />
 

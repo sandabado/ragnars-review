@@ -43,15 +43,21 @@ The mark is constructed in CSS so it remains sharp and responsive. It is not dup
 
 `app/components/navigation.tsx`
 
-- `SiteHeader`: three connected navigation layers—an institutional masthead, editorial desks, and the current-issue pulse.
-- On wide screens the identity owns the center, while edition context and subscriber actions balance either side. The masthead contracts after the opening scroll so long-form reading regains vertical space without losing orientation.
-- Desktop desk links expose their field and semantic desk color, and retain an active-route state across nested routes.
-- Mobile keeps the publication name visible and uses an accessible drawer with a real button, focus entry, Escape handling, scroll containment, and link-activation closure.
-- The current-issue pulse is derived from the typed article index. It never invents “live,” “published,” or trending states.
+- `SiteHeader`: two restrained layers—an institutional masthead and one current-issue signal.
+- Reviews is the single exposed editorial priority. The five desks are taxonomy and live inside the on-demand Sections panel rather than competing as equal header actions.
+- The identity owns the center, edition context balances it, and search/subscription remain utilities. The header keeps a stable physical height so the opening carousel never shifts at a scroll threshold.
+- The Sections panel works across desktop and mobile with a real button, active-route state, focus entry, Escape handling, scroll containment, and link-activation closure.
+- The current-issue signal is derived from the typed lead article. It never invents “live,” “published,” or trending states.
 
 Navigation data lives beside the navigation component that owns it. Page content does not reproduce header or footer structures.
 
-The v3 live-media header remains video-ready, but video controls and live labels must not render until actual optimized loops and truthful publication states are available. This prevents broken media, false urgency, and avoidable page weight.
+`app/components/hero-carousel.tsx`
+
+- `HeroCarousel`: a three-position current-issue carousel with a stable frame, previous/next controls, direct position controls, keyboard arrows, and a play/pause control.
+- Rotation pauses during pointer or keyboard interaction and does not autoplay for readers who prefer reduced motion.
+- Every slide uses truthful typed article status. Local image derivatives live in this publication; source assets remain untouched.
+
+The v3 live-media surface remains video-ready, but video controls and live labels must not render until actual optimized loops and truthful publication states are available. This prevents broken media, false urgency, and avoidable page weight.
 
 ### 4. Editorial primitives
 

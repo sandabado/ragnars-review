@@ -18,6 +18,9 @@ test("renders the publication homepage", async () => {
   assert.match(html, /Independent cultural criticism · Est\. 2026/i);
   assert.match(html, /Whatever the Greater Good Demands/i);
   assert.match(html, /class="launch-hero"/);
+  assert.match(html, /aria-roledescription="carousel"/);
+  assert.match(html, /aria-label="Pause carousel"/);
+  assert.match(html, /aria-label="Next highlight"/);
   assert.ok(html.indexOf("Independent cultural criticism · Est. 2026") > html.indexOf("Next in the issue"));
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
@@ -29,8 +32,8 @@ test("renders the editorial navigation and truthful issue pulse", async () => {
   for (const href of ["/reviews", "/standing-wave", "/transmission", "/blueprint", "/from-the-node", "/about"]) {
     assert.match(html, new RegExp(`href=["']${href.replaceAll("/", "\\/")}["']`));
   }
-  assert.match(html, /aria-label="Editorial desks"/);
-  assert.match(html, /aria-controls="mobile-navigation"/);
+  assert.match(html, /aria-label="Publication sections"/);
+  assert.match(html, /aria-controls="section-navigation"/);
   assert.match(html, /Current issue/);
   assert.match(html, /Launch dossier/);
   assert.doesNotMatch(html, /live now|review published|trending tracks/i);
