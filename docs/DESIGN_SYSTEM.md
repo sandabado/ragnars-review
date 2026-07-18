@@ -4,7 +4,7 @@ This system supports a living editorial publication, not a generic product UI. I
 
 ## System principles
 
-1. **The page is a material.** Warm void, aged leather, parchment, bronze, and restrained gold create atmosphere without competing with the writing.
+1. **The page is a material.** Warm void, visibly burnished leather grain, parchment, bronze, and restrained gold create atmosphere without competing with the writing. The texture is built from fixed CSS layers so it stays sharp, lightweight, and free of repeated bitmap seams.
 2. **Type establishes authority.** Cinzel is reserved for mastheads, headlines, navigation, and metadata. Cardo carries decks, essays, captions, quotations, and long-form reading.
 3. **Color carries meaning.** Gold belongs to the publication itself. Desk and verdict colors are semantic signals, never arbitrary decoration.
 4. **Ritual is rhythm.** Rules, breathing room, and the sacred divider mark editorial transitions. Symbols stay sparse enough to retain meaning.

@@ -3,7 +3,10 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--ink); }
-body { margin: 0; background-color: var(--ink); background-image: radial-gradient(circle at 18% 14%, rgba(201,162,39,.035) 0 1px, transparent 1.5px), radial-gradient(circle at 72% 64%, rgba(245,240,225,.025) 0 .8px, transparent 1.4px), linear-gradient(115deg, rgba(107,91,30,.025), transparent 30%); background-size: 7px 7px, 11px 11px, auto; color: var(--bone); font-family: var(--font-body); font-size: 18px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+body { min-height: 100%; margin: 0; position: relative; isolation: isolate; overflow-x: hidden; background-color: var(--ink); background-image: radial-gradient(ellipse at 15% -8%, rgba(201,162,39,.13), transparent 34%), radial-gradient(ellipse at 86% 31%, rgba(102,55,24,.16), transparent 38%), radial-gradient(ellipse at 48% 78%, rgba(107,91,30,.08), transparent 42%), linear-gradient(118deg, #0b0806, #15100c 44%, #090705 100%); color: var(--bone); font-family: var(--font-body); font-size: 18px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .72; background-image: radial-gradient(ellipse at center, transparent 0 1px, rgba(0,0,0,.48) 1.6px 2.2px, transparent 2.8px), radial-gradient(ellipse at center, rgba(245,240,225,.08) 0 .7px, transparent 1.4px), repeating-linear-gradient(103deg, transparent 0 6px, rgba(201,162,39,.018) 7px, transparent 8px 14px); background-position: 0 0, 4px 5px, 0 0; background-size: 11px 9px, 13px 12px, 19px 23px; mix-blend-mode: soft-light; box-shadow: inset 0 0 180px rgba(0,0,0,.64), inset 0 0 34px rgba(201,162,39,.05); }
+body::after { content: ""; position: fixed; z-index: 0; inset: 0; pointer-events: none; opacity: .4; background-image: repeating-linear-gradient(8deg, transparent 0 34px, rgba(245,240,225,.022) 35px, transparent 36px 72px), repeating-linear-gradient(97deg, transparent 0 43px, rgba(0,0,0,.13) 44px, transparent 45px 87px); mask-image: radial-gradient(ellipse at center, black, transparent 88%); }
+body > * { position: relative; z-index: 1; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
