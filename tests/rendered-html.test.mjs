@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 async function render(path = "/") {
+  return dispatch(path, { headers: { accept: "text/html" } });
+}
+
+async function dispatch(path = "/", init = {}) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${path}`);
   const { default: worker } = await import(workerUrl.href);
-  return worker.fetch(new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }), { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
+  return worker.fetch(new Request(`http://localhost${path}`, init), { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } }, { waitUntil() {}, passThroughOnException() {} });
 }
 
 test("renders the publication homepage", async () => {
@@ -85,4 +89,50 @@ test("falls back to the source image when local optimization bindings are unavai
   );
   assert.equal(response.status, 307);
   assert.equal(response.headers.get("location"), "http://localhost/sandabado-sessions.jpg");
+});
+
+test("renders the provider-safe editorial newsroom preview", async () => {
+  const response = await render("/dashboard");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /The editorial desk/i);
+  assert.match(html, /Local preview/i);
+  assert.match(html, /The machine drafts\. The editor decides\./i);
+  assert.match(html, /Ragnar’s Review/i);
+});
+
+test("renders the article editor and reusable voice-engine boundary", async () => {
+  const response = await render("/dashboard/articles/new");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /New dossier/i);
+  assert.match(html, /Ragnar Voice Engine/i);
+  assert.match(html, /Preview only/i);
+  assert.match(html, /Media and search metadata/i);
+});
+
+test("refuses provider-backed writes and AI calls when credentials are absent", async () => {
+  const articleResponse = await dispatch("/api/articles", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ title: "Unsafe implicit write" }),
+  });
+  assert.equal(articleResponse.status, 503);
+  assert.match(await articleResponse.text(), /Connect Supabase/i);
+
+  const aiResponse = await dispatch("/api/ai/generate", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ topic: "A bounded test", articleType: "review" }),
+  });
+  assert.equal(aiResponse.status, 503);
+  assert.match(await aiResponse.text(), /Voice Engine is not configured/i);
+
+  const subscriberResponse = await dispatch("/api/subscribers", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: "reader@example.com" }),
+  });
+  assert.equal(subscriberResponse.status, 503);
+  assert.match(await subscriberResponse.text(), /not configured/i);
 });

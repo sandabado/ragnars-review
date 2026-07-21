@@ -8,6 +8,7 @@ import "@fontsource/spectral/latin-400-italic.css";
 import "@fontsource/spectral/latin-600.css";
 import "@fontsource/spectral/latin-700.css";
 import "./globals.css";
+import "./styles/studio.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ragnars.review"),

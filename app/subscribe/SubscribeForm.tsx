@@ -3,15 +3,29 @@
 import { FormEvent, useState } from "react";
 
 export function SubscribeForm() {
-  const [complete, setComplete] = useState(false);
+  const [state, setState] = useState<"idle" | "submitting" | "complete" | "error">("idle");
+  const [message, setMessage] = useState("");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setComplete(true);
+    const form = new FormData(event.currentTarget);
+    setState("submitting"); setMessage("");
+    const response = await fetch("/api/subscribers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: form.get("email"), website: form.get("website") }),
+    });
+    const payload = await response.json().catch(() => null) as { error?: string } | null;
+    if (!response.ok) {
+      setState("error");
+      setMessage(payload?.error ?? "Enrollment is not available yet.");
+      return;
+    }
+    setState("complete");
   }
 
-  if (complete) {
-    return <div className="form-confirmation" role="status"><span>Preview confirmed.</span><p>No email was sent. Ghost enrollment activates when the publication launches.</p></div>;
+  if (state === "complete") {
+    return <div className="form-confirmation" role="status"><span>Signal received.</span><p>Check your inbox when confirmation delivery is commissioned. Your address remains pending until then.</p></div>;
   }
 
   return (
@@ -19,9 +33,10 @@ export function SubscribeForm() {
       <label htmlFor="subscriber-email">Email address</label>
       <div>
         <input id="subscriber-email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@domain.com" required />
-        <button type="submit">Preview signup <span aria-hidden="true">→</span></button>
+        <input className="signup-honeypot" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        <button type="submit" disabled={state === "submitting"}>{state === "submitting" ? "Opening…" : "Join dispatch"} <span aria-hidden="true">→</span></button>
       </div>
-      <p>Local preview only. This form does not create an account or store your email.</p>
+      <p>{state === "error" ? message : "No advertising profile. No sale of reader data. Unsubscribe at any time."}</p>
     </form>
   );
 }
