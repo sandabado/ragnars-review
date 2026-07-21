@@ -1,0 +1,3 @@
+import { StudioEmptyPanel } from "@/app/components/studio/studio-empty-panel";
+export const metadata = { title: "Analytics · Newsroom" };
+export default function AnalyticsPage() { return <div className="studio-page"><header className="studio-page-header"><div><p className="eyebrow">Newsroom / Signal</p><h1>Editorial signal</h1><p>Useful publication intelligence without turning readers into inventory.</p></div></header><StudioEmptyPanel number="01" eyebrow="Measurement standard" title="Measure consequence, not surveillance." description="When analytics is commissioned, this desk will favor aggregate readership, completion, subscription conversion, and issue-level trends—without cross-site tracking." /></div>; }

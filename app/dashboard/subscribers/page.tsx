@@ -1,0 +1,3 @@
+import { StudioEmptyPanel } from "@/app/components/studio/studio-empty-panel";
+export const metadata = { title: "Subscribers · Newsroom" };
+export default function SubscribersPage() { return <div className="studio-page"><header className="studio-page-header"><div><p className="eyebrow">Newsroom / Audience</p><h1>Subscriber record</h1><p>Consent, confirmation, status, and provenance without an advertising profile.</p></div></header><StudioEmptyPanel number="01" eyebrow="Audience contract" title="Collect only what the publication can protect." description="The database accepts pending reader signups, prevents public reads, and records consent time and source. Newsletter transport remains intentionally unbound." /></div>; }

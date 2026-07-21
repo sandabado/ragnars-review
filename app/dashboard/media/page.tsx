@@ -1,0 +1,3 @@
+import { StudioEmptyPanel } from "@/app/components/studio/studio-empty-panel";
+export const metadata = { title: "Media · Newsroom" };
+export default function MediaPage() { return <div className="studio-page"><header className="studio-page-header"><div><p className="eyebrow">Newsroom / Library</p><h1>Media archive</h1><p>One governed source for publication imagery, captions, and rights context.</p></div></header><StudioEmptyPanel number="01" eyebrow="Storage commissioning" title="The archive is ready for its first controlled upload." description="Supabase Storage will become authoritative after the media bucket, file-size limits, and editor-only write policies are applied." action={{ label: "Review settings", href: "/dashboard/settings" }} /></div>; }
